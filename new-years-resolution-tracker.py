@@ -98,12 +98,71 @@ class Tracker:
 
     # -------- Level 5 --------
     @staticmethod
+    def parse_date(text):
+        iso = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", text)
+        us = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
+        try:
+            if iso:
+                y, m, d = map(int, iso.groups())
+            elif us:
+                m, d, y = map(int, us.groups())
+            else:
+                return None
+            return date(y, m, d).isoformat()
+        except ValueError:  # a date that doesn't exist
+            return None
+
+    @staticmethod
     def clean_log(lines, goals, today):
-        return None
+        kept = []  # (date, resolution) in the order typed
+        bad_lines = []
+        for number, line in enumerate(lines, start=1):
+            parts = line.split(",")
+            if len(parts) != 2:
+                bad_lines.append(number)
+                continue
+            first = parts[0].strip().lower()
+            resolution = parts[1].strip().lower()
+            if resolution not in goals:
+                bad_lines.append(number)
+            elif first == "undo":
+                for i in range(len(kept) - 1, -1, -1):
+                    if kept[i][1] == resolution:
+                        del kept[i]
+                        break
+                else:
+                    bad_lines.append(number)
+            else:
+                iso = Tracker.parse_date(first)
+                if iso is None or iso > today:
+                    bad_lines.append(number)
+                else:
+                    kept.append((iso, resolution))
+        return kept, bad_lines
 
     @staticmethod
     def report(lines, goals, today):
-        return None
+        checkins, _ = Tracker.clean_log(lines, goals, today)
+        rows = []
+        for name, goal in goals.items():
+            if goal == "daily":
+                longest, current = Tracker.freeze_streaks(checkins, name, today)
+                unit = "days"
+            else:
+                longest, current = Tracker.weekly_streaks(checkins, name, goal, today)
+                unit = "weeks"
+            rows.append((name, Tracker.days_done(checkins, name), longest, current, unit))
+        rows.sort(key=lambda row: (-row[1], row[0]))
+        return rows
+
+
+# so check.py can still call these as plain functions
+days_done = Tracker.days_done
+daily_streaks = Tracker.daily_streaks
+freeze_streaks = Tracker.freeze_streaks
+weekly_streaks = Tracker.weekly_streaks
+clean_log = Tracker.clean_log
+report = Tracker.report
 
 class TestData:
     @staticmethod
