@@ -6,6 +6,7 @@ This portfolio is arranged by date of project creation.
 
 | Code | Project | Type | Date Created |
 |------|---------|------|--------------|
+| **RT** | New Year's Resolution Tracker | Streak Tracker Core | 12/14/26 |
 | **AC** | [AutoContact](https://github.com/aquatichan/ai-eng-fall-2026) | Contact Synchronization App | 10/27/26 |
 | **HM** | Hirewatch {Hirewheel Scraper, Mobile Version} | Student Opportunity Scraper | 9/16/26 |
 | **EX** | MathEXplained Discord Bot {v1} | Community Discord Bot | 7/22/26 |
@@ -23,6 +24,39 @@ This portfolio is arranged by date of project creation.
 ---
 ---
 ---
+
+## 🔥 New Year's Resolution Tracker [RT]
+> **Last Updated:** 12/14/26
+ 
+| Category | Information |
+|-----------|-------------|
+| **Project** | New Year's Resolution Tracker |
+| **Type** | Streak Tracker Core |
+| **Platform** | Python Module |
+| **Built With** | Python Standard Library |
+ 
+---
+ 
+**Resolution Tracker** is the streak-counting core of a habit app for New Year's resolutions. Each check-in is a (date, resolution) pair, and every resolution has a goal of either "daily" or a number of days per week. The program turns a list of check-ins into days done, longest streak, and current streak for each resolution.
+ 
+It is built in five levels. Daily streaks handle unordered and duplicate check-ins and treat today as unfinished. Streak freezes give each resolution one free missed day per calendar month. Weekly goals count Monday to Sunday weeks that met the target. The last level cleans a hand-typed log by accepting two date formats, ignoring spacing and capitalization, applying undo lines, and listing the line numbers of any bad lines, then produces a sorted report.
+ 
+### ✨ Features
+ 
+| | |
+|---|---|
+| 📅 | Counts **distinct days done**, so two check-ins on one day still count once |
+| 🔥 | Finds the **longest and current daily streak**, and keeps a streak alive when today has no check-in yet |
+| 🧊 | Applies **one streak freeze per calendar month**, which covers a missed day without adding to the streak |
+| 📆 | Tracks **weekly goals** such as 3 days a week, counted in Monday to Sunday weeks |
+| 🧹 | Cleans a **messy hand-typed log**: mixed date formats, extra spaces, capital letters, impossible or future dates, and unknown resolutions |
+| ↩️ | Supports **undo lines** that remove the most recently typed check-in for a resolution, even when its date is earlier |
+| 📋 | Returns a **sorted report** with days, longest streak, current streak, and unit for every resolution |
+| 🧪 | Passes the **35 provided test cases** across all five levels, and uses only the Python standard library |
+ 
+---
+---
+--- 
 
 ## 📱 AutoContact [AC]
 > **Last Updated:** 11/1/26
