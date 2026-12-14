@@ -52,7 +52,25 @@ class Tracker:
     # -------- Level 3 --------
     @staticmethod
     def freeze_streaks(checkins, resolution, today):
-        return None
+        days = Tracker.days_for(checkins, resolution, today)
+        if not days:
+            return (0, 0)
+        end = Tracker.to_date(today)
+        day = min(days)
+        frozen_months = set()
+        run = longest = 0
+        while day <= end:
+            if day in days:
+                run += 1
+                longest = max(longest, run)
+            elif day != end:  # today isn't over, so it can't be missed
+                month = (day.year, day.month)
+                if month not in frozen_months:
+                    frozen_months.add(month)
+                else:
+                    run = 0
+            day += timedelta(days=1)
+        return (longest, run)
     
     # -------- Level 4 --------
     @staticmethod
