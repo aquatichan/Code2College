@@ -10,21 +10,37 @@ from datetime import date, timedelta
 
 class Tracker:
     @staticmethod
+    def to_date(text):
+        return date.fromisoformat(text)
+
+    @staticmethod
+    def days_for(checkins, resolution, today=None):
+        days = {Tracker.to_date(d) for d, r in checkins if r == resolution}
+        if today is not None:
+            days = {d for d in days if d <= Tracker.to_date(today)}
+        return days
+
+    # -------- Level 1 --------
+    @staticmethod
     def days_done(checkins, resolution):
-        return None
+        return len(Tracker.days_for(checkins, resolution))
     
+    # -------- Level 2 --------
     @staticmethod
     def daily_streaks(checkins, resolution, today):
         return None
 
+    # -------- Level 3 --------
     @staticmethod
     def freeze_streaks(checkins, resolution, today):
         return None
     
+    # -------- Level 4 --------
     @staticmethod
     def weekly_streaks(checkins, resolution, per_week, today):
         return None
 
+    # -------- Level 5 --------
     @staticmethod
     def clean_log(lines, goals, today):
         return None
@@ -156,3 +172,7 @@ class Checker:
                 if finished == level - 1:
                     finished = level
         print(f"\nYou've finished Level {finished} of 5.")
+
+
+if __name__ == "__main__":
+    Checker.run()
