@@ -75,7 +75,26 @@ class Tracker:
     # -------- Level 4 --------
     @staticmethod
     def weekly_streaks(checkins, resolution, per_week, today):
-        return None
+        days = Tracker.days_for(checkins, resolution, today)
+        if not days:
+            return (0, 0)
+        counts = {}
+        for d in days:
+            monday = d - timedelta(days=d.weekday())
+            counts[monday] = counts.get(monday, 0) + 1
+
+        end = Tracker.to_date(today)
+        this_week = end - timedelta(days=end.weekday())
+        week = min(counts)
+        run = longest = 0
+        while week <= this_week:
+            if counts.get(week, 0) >= per_week:
+                run += 1
+                longest = max(longest, run)
+            elif week != this_week:  # this week isn't over, so it can't break
+                run = 0
+            week += timedelta(days=7)
+        return (longest, run)
 
     # -------- Level 5 --------
     @staticmethod
