@@ -28,7 +28,26 @@ class Tracker:
     # -------- Level 2 --------
     @staticmethod
     def daily_streaks(checkins, resolution, today):
-        return None
+        days = Tracker.days_for(checkins, resolution, today)
+        longest = run = 0
+        previous = None
+        for d in sorted(days):
+            if previous is not None and d == previous + timedelta(days=1):
+                run += 1
+            else:
+                run = 1
+            longest = max(longest, run)
+            previous = d
+
+        # no check in today yet: count back from yesterday instead
+        day = Tracker.to_date(today)
+        if day not in days:
+            day -= timedelta(days=1)
+        current = 0
+        while day in days:
+            current += 1
+            day -= timedelta(days=1)
+        return (longest, current)
 
     # -------- Level 3 --------
     @staticmethod
