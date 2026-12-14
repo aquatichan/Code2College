@@ -1,0 +1,158 @@
+# New Year's Resolution Tracker
+#
+# I fused all three files into classes because 
+# I wanted to put this file on my monorepo with 
+# all of my 25-26 and 26-27 Code2College projects.
+
+import re
+from datetime import date, timedelta
+
+
+class Tracker:
+    @staticmethod
+    def days_done(checkins, resolution):
+        return None
+    
+    @staticmethod
+    def daily_streaks(checkins, resolution, today):
+        return None
+
+    @staticmethod
+    def freeze_streaks(checkins, resolution, today):
+        return None
+    
+    @staticmethod
+    def weekly_streaks(checkins, resolution, per_week, today):
+        return None
+
+    @staticmethod
+    def clean_log(lines, goals, today):
+        return None
+
+    @staticmethod
+    def report(lines, goals, today):
+        return None
+
+class TestData:
+    @staticmethod
+    def load_data():
+        today = "2027-01-21"
+        checkins = [
+            ("2027-01-01", "read"), ("2027-01-02", "read"), ("2027-01-03", "read"),
+            ("2027-01-05", "read"), ("2027-01-06", "read"), ("2027-01-07", "read"),
+            ("2027-01-08", "read"), ("2027-01-08", "read"), ("2027-01-10", "read"),
+            ("2027-01-11", "read"),
+            ("2027-01-01", "gym"), ("2027-01-04", "gym"), ("2027-01-06", "gym"),
+            ("2027-01-08", "gym"), ("2027-01-11", "gym"), ("2027-01-13", "gym"),
+            ("2027-01-15", "gym"), ("2027-01-19", "gym"), ("2027-01-20", "gym"),
+            ("2027-01-21", "gym"),
+            ("2027-01-02", "code"), ("2027-01-03", "code"), ("2027-01-04", "code"),
+        ]
+        goals = {"read": "daily", "gym": 3, "code": "daily"}
+        raw_log = [
+            "2027-01-12, Read", "1/13/2027, read", "2027-01-14,  READ ", "2027-01-16, read",
+            "undo, read", "2027-01-32, read", "1/18/2027, Gym", "2027-01-19, gym",
+            "2027-02-20, gym", "gym", "1/20/2027, gym", "2027-01-20, swim", "undo, code",
+            "2027-01-21, code", "", "2027-01-21, read",
+        ]
+        return today, checkins, goals, raw_log
+
+
+    @staticmethod
+    def load_more_data():
+        checkins = [
+            ("2026-12-29", "walk"), ("2026-12-30", "walk"), ("2027-01-01", "walk"),
+            ("2027-01-02", "walk"), ("2027-01-04", "walk"), ("2027-01-05", "walk"),
+            ("2027-01-06", "walk"),
+            ("2026-12-22", "swim"), ("2026-12-24", "swim"), ("2026-12-29", "swim"),
+            ("2027-01-01", "swim"), ("2027-01-06", "swim"),
+            ("2027-01-02", "yoga"), ("2026-12-31", "yoga"), ("2027-01-01", "yoga"),
+            ("2026-12-30", "yoga"),
+            ("2026-12-01", "stretch"), ("2027-01-05", "stretch"), ("2027-01-07", "stretch"),
+            ("2027-01-04", "floss"), ("2027-01-05", "floss"),
+            ("2027-01-03", "chess"), ("2027-01-04", "chess"),
+            ("2026-12-07", "hike"), ("2026-12-09", "hike"), ("2026-12-28", "hike"),
+            ("2026-12-30", "hike"),
+        ]
+        log = [
+            "2027-01-05, yoga", "2027-01-06, yoga", "2027-01-08, yoga", "1/5/2027, walk",
+            "1/6/2027, walk", "1/7/2027, walk", "1/3/2027, walk", "  UNDO ,  Walk",
+            "2027-01-09, yoga", "1/4/2027, art", "1/6/2027, art", "2027-01-05, yoga",
+            "2027-01-07, yoga,", "1/7/27, yoga",
+        ]
+        goals = {"yoga": "daily", "walk": "daily", "art": 2, "read": "daily"}
+        return checkins, log, goals
+
+
+class Checker:
+    @staticmethod
+    def run():
+        today, checkins, goals, raw_log = TestData.load_data()
+        more, more_log, more_goals = TestData.load_more_data()
+        d = "2027-01-07"
+
+        levels = {
+            1: [
+                (Tracker.days_done(checkins, "read"), 9), (Tracker.days_done(checkins, "gym"), 10),
+                (Tracker.days_done(checkins, "code"), 3), (Tracker.days_done(checkins, "nap"), 0),
+                (Tracker.days_done(more, "walk"), 7), (Tracker.days_done(more, "yoga"), 4),
+                (Tracker.days_done(more, "stretch"), 3), (Tracker.days_done(more, "floss"), 2),
+            ],
+            2: [
+                (Tracker.daily_streaks(checkins, "read", today), (4, 0)),
+                (Tracker.daily_streaks(checkins, "gym", today), (3, 3)),
+                (Tracker.daily_streaks(checkins, "code", today), (3, 0)),
+                (Tracker.daily_streaks(checkins, "nap", today), (0, 0)),
+                (Tracker.daily_streaks(more, "walk", d), (3, 3)),
+                (Tracker.daily_streaks(more, "yoga", d), (4, 0)),
+                (Tracker.daily_streaks(more, "stretch", d), (1, 1)),
+                (Tracker.daily_streaks(more, "floss", d), (2, 0)),
+            ],
+            3: [
+                (Tracker.freeze_streaks(checkins, "read", today), (7, 0)),
+                (Tracker.freeze_streaks(checkins, "gym", today), (3, 3)),
+                (Tracker.freeze_streaks(checkins, "code", today), (3, 0)),
+                (Tracker.freeze_streaks(checkins, "nap", today), (0, 0)),
+                (Tracker.freeze_streaks(more, "walk", d), (7, 7)),
+                (Tracker.freeze_streaks(more, "yoga", d), (4, 0)),
+                (Tracker.freeze_streaks(more, "stretch", d), (1, 1)),
+                (Tracker.freeze_streaks(more, "floss", d), (2, 2)),
+            ],
+            4: [
+                (Tracker.weekly_streaks(checkins, "gym", 3, today), (3, 3)),
+                (Tracker.weekly_streaks(checkins, "gym", 2, "2027-01-20"), (3, 3)),
+                (Tracker.weekly_streaks(checkins, "read", 5, today), (1, 0)),
+                (Tracker.weekly_streaks(more, "swim", 2, d), (2, 2)),
+                (Tracker.weekly_streaks(more, "chess", 2, d), (0, 0)),
+                (Tracker.weekly_streaks(more, "hike", 2, d), (1, 1)),
+                (Tracker.weekly_streaks(checkins, "nap", 1, today), (0, 0)),
+            ],
+            5: [
+                (Tracker.clean_log(raw_log, goals, today),
+                 ([("2027-01-12", "read"), ("2027-01-13", "read"), ("2027-01-14", "read"),
+                   ("2027-01-18", "gym"), ("2027-01-19", "gym"), ("2027-01-20", "gym"),
+                   ("2027-01-21", "code"), ("2027-01-21", "read")], [6, 9, 10, 12, 13, 15])),
+                (Tracker.report(raw_log, goals, today),
+                 [("read", 4, 3, 1, "days"), ("gym", 3, 1, 1, "weeks"), ("code", 1, 1, 1, "days")]),
+                (Tracker.clean_log(more_log, more_goals, "2027-01-08"),
+                 ([("2027-01-05", "yoga"), ("2027-01-06", "yoga"), ("2027-01-08", "yoga"),
+                   ("2027-01-05", "walk"), ("2027-01-06", "walk"), ("2027-01-07", "walk"),
+                   ("2027-01-04", "art"), ("2027-01-06", "art"), ("2027-01-05", "yoga")],
+                  [9, 13, 14])),
+                (Tracker.report(more_log, more_goals, "2027-01-08"),
+                 [("walk", 3, 3, 3, "days"), ("yoga", 3, 3, 3, "days"),
+                  ("art", 2, 1, 1, "weeks"), ("read", 0, 0, 0, "days")]),
+            ],
+        }
+
+        finished = 0
+        for level, cases in levels.items():
+            failed = [(got, want) for got, want in cases if got != want]
+            if failed:
+                print(f"Level {level}: not yet")
+                print(f"      got {failed[0][0]!r}\n      expected {failed[0][1]!r}")
+            else:
+                print(f"Level {level}: works")
+                if finished == level - 1:
+                    finished = level
+        print(f"\nYou've finished Level {finished} of 5.")
